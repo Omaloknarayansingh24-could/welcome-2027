@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050817">
+<title>2027 | A New Beginning</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --gold:#ffd987;
+ --dark:#050817;
+}
+
+body{
+ background:var(--dark);
+ color:white;
+ font-family:Georgia,serif;
+ overflow:hidden;
+}
+
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+
+.scene{
+ position:fixed;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ overflow-y:auto;
+ padding:20px;
+}
+
+#opening{
+ background:linear-gradient(180deg,#030613,#10162c 65%,#1c1932);
+ z-index:2;
+}
+
+.stars{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background-image:
+ radial-gradient(2px 2px at 10% 15%,#fff,transparent),
+ radial-gradient(2px 2px at 30% 65%,#fff,transparent),
+ radial-gradient(2px 2px at 70% 25%,#fff,transparent),
+ radial-gradient(2px 2px at 90% 60%,#fff,transparent),
+ radial-gradient(2px 2px at 55% 45%,#fff,transparent);
+ background-size:260px 220px;
+ animation:stars 5s infinite alternate;
+}
+
+@keyframes stars{
+ from{opacity:.3}
+ to{opacity:1}
+}
+
+.small-title{
+ position:relative;
+ z-index:3;
+ font:11px Arial;
+ letter-spacing:6px;
+ color:#c4badb;
+ margin-bottom:25px;
+}
+
+.year{
+ position:relative;
+ z-index:3;
+ font-size:clamp(75px,19vw,165px);
+ font-weight:bold;
+ letter-spacing:8px;
+ color:#f3e9ff;
+ text-shadow:0 0 25px #a99aff,0 0 70px #6e60ff;
+ animation:yearEnter 2s ease both;
+}
+
+@keyframes yearEnter{
+ from{opacity:0;transform:scale(1.8);filter:blur(15px)}
+ to{opacity:1;transform:scale(1);filter:blur(0)}
+}
+
+#year27{
+ display:none;
+ color:#ffe2a0;
+ text-shadow:0 0 30px #ffae46,0 0 100px #ff9e43;
+}
+
+.year-caption{
+ position:relative;
+ z-index:3;
+ margin-top:22px;
+ font:12px Arial;
+ letter-spacing:5px;
+ color:#c8bfd9;
+}
+
+.ocean{
+ position:absolute;
+ bottom:0;
+ width:100%;
+ height:32%;
+ background:linear-gradient(180deg,#292849,#101b36 50%,#080e20);
+ border-top:1px solid #e4b77c44;
+ overflow:hidden;
+}
+
+.wave{
+ position:absolute;
+ top:20px;
+ left:-50%;
+ width:200%;
+ height:100px;
+ border-top:2px solid #b5a4ef44;
+ border-radius:50%;
+ animation:wave 8s linear infinite;
+}
+
+.wave:nth-child(2){
+ top:45px;
+ animation-duration:11s;
+ border-color:#f8c77a55;
+}
+
+.wave:nth-child(3){
+ top:70px;
+ animation-duration:14s;
+}
+
+@keyframes wave{
+ to{transform:translateX(25%)}
+}
+
+.sun{
+ position:absolute;
+ width:clamp(100px,20vw,180px);
+ height:clamp(100px,20vw,180px);
+ border-radius:50%;
+ background:radial-gradient(circle,#fff8cf,#ffce79 55%,#ff9c50);
+ box-shadow:0 0 70px #ffbd65,0 0 150px #ff8c45;
+ bottom:24%;
+ opacity:0;
+ transform:translateY(120px);
+ transition:all 5s ease;
+}
+
+.sun.rise{
+ opacity:1;
+ transform:translateY(-30px);
+}
+
+#continue{
+ position:relative;
+ z-index:5;
+ margin-top:40px;
+ padding:13px 30px;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ background:#ffffff08;
+ border-radius:40px;
+ opacity:0;
+ pointer-events:none;
+ transition:1s;
+}
+
+#continue.show{
+ opacity:1;
+ pointer-events:auto;
+}
+
+#giftScene{
+ display:none;
+ background:radial-gradient(ellipse at 50% 30%,#49304d,#15132b 55%,#060817);
+ z-index:4;
+}
+
+.gift-heading{
+ color:var(--gold);
+ font:11px Arial;
+ letter-spacing:5px;
+ margin-bottom:20px;
+}
+
+h1{
+ font-size:clamp(38px,8vw,72px);
+ font-weight:normal;
+}
+
+.description{
+ color:#d8d0df;
+ font:14px/1.8 Arial;
+ max-width:480px;
+ margin:20px auto 35px;
+}
+
+.gift-button{
+ border:0;
+ background:none;
+ color:white;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ animation:float 2.5s ease-in-out infinite;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-15px)}
+}
+
+.gift{
+ width:clamp(130px,30vw,180px);
+ height:clamp(105px,25vw,145px);
+ position:relative;
+ margin-top:15px;
+}
+
+.gift-base{
+ position:absolute;
+ bottom:0;
+ width:100%;
+ height:70%;
+ background:linear-gradient(130deg,#f34b65,#94143f);
+ border-radius:5px 5px 12px 12px;
+ box-shadow:0 20px 50px #0008;
+}
+
+.ribbon{
+ position:absolute;
+ z-index:2;
+ left:42%;
+ width:16%;
+ height:100%;
+ background:linear-gradient(90deg,#c58b37,#fff1ad,#d5a347);
+}
+
+.lid{
+ position:absolute;
+ z-index:3;
+ top:20%;
+ left:-5%;
+ width:110%;
+ height:24%;
+ background:linear-gradient(120deg,#ff7990,#bd214b);
+ border:2px solid #ffdaa0;
+ border-radius:5px;
+}
+
+.bow{
+ position:absolute;
+ z-index:4;
+ top:0;
+ left:34%;
+ width:32%;
+ height:30%;
+}
+
+.bow:before,.bow:after{
+ content:"";
+ position:absolute;
+ top:0;
+ width:48%;
+ height:70%;
+ border:8px solid #ffe19a;
+ border-radius:80% 80% 10% 80%;
+ transform:rotate(25deg);
+}
+
+.bow:after{
+ right:0;
+ transform:scaleX(-1) rotate(25deg);
+}
+
+/* LETTER BOX */
+
+#letterArea{
+ display:none;
+ animation:reveal 1s ease both;
+}
+
+.letter-button{
+ width:min(85vw,360px);
+ min-height:190px;
+ border:1px solid #e6c47b;
+ border-radius:12px;
+ background:linear-gradient(145deg,#fff0d1,#c99c5d);
+ color:#50321c;
+ padding:25px;
+ box-shadow:0 15px 55px #0008,0 0 35px #ffdc8744;
+ transition:transform .3s;
+}
+
+.letter-button:hover{
+ transform:scale(1.04);
+}
+
+.letter-icon{
+ font-size:45px;
+ margin-bottom:15px;
+}
+
+.letter-title{
+ font-size:26px;
+ margin-bottom:12px;
+}
+
+.letter-hint{
+ font:11px Arial;
+ letter-spacing:2px;
+ color:#704d2e;
+}
+
+/* FINAL MESSAGE */
+
+#message{
+ display:none;
+ width:min(100%,650px);
+ max-height:75vh;
+ overflow-y:auto;
+ padding:clamp(22px,5vw,42px);
+ border:1px solid #d8b66d88;
+ border-radius:22px;
+ background:linear-gradient(145deg,#ffffff17,#ffffff08);
+ box-shadow:0 20px 80px #0008;
+ animation:reveal 1s ease both;
+}
+
+@keyframes reveal{
+ from{opacity:0;transform:translateY(30px) scale(.95)}
+ to{opacity:1;transform:none}
+}
+
+#message h2{
+ font-size:clamp(30px,6vw,45px);
+ font-weight:normal;
+ color:var(--gold);
+ margin:15px 0 25px;
+}
+
+.quote{
+ font-size:clamp(20px,4vw,29px);
+ line-height:1.5;
+ margin-bottom:25px;
+ color:#fff1d0;
+}
+
+.motivation{
+ font:14px/1.9 Arial;
+ color:#e4dfea;
+}
+
+.signature{
+ margin-top:25px;
+ font:11px Arial;
+ letter-spacing:4px;
+ color:var(--gold);
+}
+
+.restart{
+ margin-top:25px;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ background:transparent;
+ padding:12px 25px;
+ border-radius:30px;
+}
+
+@media(max-width:480px){
+ .small-title{letter-spacing:3px}
+ .year{letter-spacing:2px}
+ .year-caption{letter-spacing:2px}
+ .ocean{height:27%}
+ #message{max-height:70svh}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCENE 1 -->
+
+<section class="scene" id="opening">
+
+ <div class="stars"></div>
+ <div class="sun" id="sun"></div>
+
+ <div class="ocean">
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+ </div>
+
+ <p class="small-title" id="topTitle">THE FINAL MOMENTS OF</p>
+
+ <div class="year" id="year26">2026</div>
+ <div class="year" id="year27">2027</div>
+
+ <p class="year-caption" id="caption">
+ EVERY END HAS A BEGINNING
+ </p>
+
+ <button id="continue" onclick="showGift()">
+ STEP INTO 2027 →
+ </button>
+
+</section>
+
+
+<!-- SCENE 2 -->
+
+<section class="scene" id="giftScene">
+
+ <p class="gift-heading">A LITTLE SURPRISE</p>
+
+ <h1>Welcome 2027</h1>
+
+ <p class="description">
+ A fresh beginning. A thousand possibilities.
+ And one beautiful message waiting for you.
+ </p>
+
+ <!-- GIFT -->
+
+ <button class="gift-button" id="giftButton"
+ onclick="openGift()">
+
+  <div class="gift">
+   <div class="gift-base"></div>
+   <div class="ribbon"></div>
+   <div class="lid"></div>
+   <div class="bow"></div>
+  </div>
+
+  <p class="tap">✦ CLICK TO OPEN YOUR GIFT ✦</p>
+
+ </button>
+
+
+ <!-- LETTER BOX -->
+
+ <div id="letterArea">
+
+  <p class="gift-heading">A SPECIAL LETTER FOR YOU</p>
+
+  <button class="letter-button" onclick="openMessage()">
+
+   <div class="letter-icon">💌</div>
+
+   <div class="letter-title">A Letter For You</div>
+
+   <p class="letter-hint">
+    CLICK TO REVEAL YOUR MESSAGE
+   </p>
+
+  </button>
+
+ </div>
+
+
+ <!-- MESSAGE -->
+
+ <article id="message">
+
+  <p class="gift-heading">A NEW BEGINNING</p>
+
+  <h2>Dear Dreamer,</h2>
+
+  <p class="quote">
+   "Your life doesn't get better by chance.
+   It gets better by change."
+  </p>
+
+  <p class="motivation">
+
+   A new year is not magic.
+   Midnight will not automatically change your life.
+
+   <br><br>
+
+   But your decisions can.
+
+   <br><br>
+
+   This year, give yourself permission to dream bigger.
+   Have the courage to begin, even when you feel unprepared.
+
+   <br><br>
+
+   Don't be afraid of failure.
+   Don't compare your chapter one with somebody else's chapter twenty.
+
+   <br><br>
+
+   Work on yourself.
+   Protect your peace.
+   Respect your parents.
+   Value your time.
+   Keep learning and keep growing.
+
+   <br><br>
+
+   Some days you will win.
+   Some days you will learn.
+   Both days will make you stronger.
+
+   <br><br>
+
+   Remember:
+
+   You are not too late.
+   You are not too small.
+   And your story is not over.
+
+   <br><br>
+
+   Make 2027 a year of courage, kindness,
+   discipline and meaningful progress.
+
+   <br><br>
+
+   May your dreams find direction,
+   your efforts find purpose,
+   and your heart find happiness.
+
+  </p>
+
+  <p class="signature">
+   DREAM BIG • STAY HUMBLE • KEEP GOING
+  </p>
+
+  <button class="restart" onclick="location.reload()">
+   EXPERIENCE AGAIN ↻
+  </button>
+
+ </article>
+
+</section>
+
+
+<script>
+
+// CINEMATIC INTRO
+
+const year26=document.getElementById("year26");
+const year27=document.getElementById("year27");
+const sun=document.getElementById("sun");
+const continueBtn=document.getElementById("continue");
+
+setTimeout(()=>{
+ year26.style.transition="2s ease";
+ year26.style.opacity="0";
+ year26.style.transform="scale(.4)";
+ year26.style.filter="blur(20px)";
+},3000);
+
+setTimeout(()=>{
+ year26.style.display="none";
+ year27.style.display="block";
+
+ document.getElementById("topTitle").textContent=
+ "A NEW ERA BEGINS";
+
+ document.getElementById("caption").textContent=
+ "HELLO, NEW BEGINNINGS";
+
+},5000);
+
+setTimeout(()=>{
+ sun.classList.add("rise");
+},5200);
+
+setTimeout(()=>{
+ continueBtn.classList.add("show");
+},9500);
+
+
+// GIFT SCREEN
+
+function showGift(){
+
+ document.getElementById("opening").style.display="none";
+
+ document.getElementById("giftScene").style.display="flex";
+
+}
+
+
+// OPEN GIFT AND SHOW LETTER
+
+function openGift(){
+
+ document.getElementById("giftButton").style.display="none";
+
+ document.getElementById("letterArea").style.display="block";
+
+}
+
+
+// OPEN LETTER AND REVEAL MESSAGE
+
+function openMessage(){
+
+ document.getElementById("letterArea").style.display="none";
+
+ document.getElementById("message").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
+
